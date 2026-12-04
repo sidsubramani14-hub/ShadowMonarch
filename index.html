@@ -3,14 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Automatically points all relative file paths to your jsDelivr WASM folder -->
+  <base href="https://jsdelivr.net" />
+
   <title>Voidsent Client</title>
-  <script type="text/javascript" src="https://jsdelivr.net"></script>
+
+  <script type="text/javascript" src="classes.js"></script>
   <script type="text/javascript">
     window.addEventListener("load", function() {
       window.eaglercraftXOpts = {
         container: "game_frame",
-        assetsURI: "https://jsdelivr.net",
-        wasmURI: "https://jsdelivr.net",
+        assetsURI: "assets.epk",
+        wasmURI: "eaglercraft.wasm",
         servers: [
           { addr: "wss://://voidsent.com", name: "Voidsent" }
         ]
