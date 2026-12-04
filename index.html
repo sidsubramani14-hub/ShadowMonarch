@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Automatically points all relative file paths to your jsDelivr WASM folder -->
-  <base href="https://https://cdn.jsdelivr.net/gh/sidsubramani14-hub/ShadowMonarch/" />
-
-  <title>Voidsent Client</title>
-
-  <script type="text/javascript" src="classes.js"></script>
+  <title>TuffClient</title>
+  <script>
+    var base = document.createElement("base");
+    base.href = ["https", "://", "cdn.jsdelivr.net/gh/sidsubramani14-hub/ShadowMonarch@main/WASM/"].join("");
+    document.head.appendChild(base);
+  </script>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <script type="text/javascript" src="bootstrap.js"></script>
   <script type="text/javascript">
     window.addEventListener("load", function() {
       window.eaglercraftXOpts = {
         container: "game_frame",
         assetsURI: "assets.epk",
-        wasmURI: "eaglercraft.wasm",
+        wasmURI: "classes.wasm",
         servers: [
-          { addr: "wss://://voidsent.com", name: "Voidsent" }
+          { addr: ["wss", "://", "play.", "voidsent.com"].join(""), name: "Voidsent" },
+          { addr: ["wss", "://", "mc.", "arch.lol"].join(""), name: "ArchMC" }
         ]
       };
       main();
