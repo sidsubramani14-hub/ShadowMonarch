@@ -1,10 +1,14 @@
-<svg xmlns="http://w3.org" width="100%" height="100%">
+<svg id="s" width="100%" height="100%">
   <script>
-    var u = ["https", "://cdn.jsdelivr.net/gh/sidsubramani14-hub/ShadowMonarch@main/WASM/index.html"].join("");
-    fetch(u).then(function(r) { return r.text(); }).then(function(h) {
-      document.open();
-      document.write(h);
-      document.close();
-    });
+    var ns = ["http", "://", "www.", "w3.org/2000/svg"].join("");
+    document.getElementById("s").setAttribute("xmlns", ns);
+    var base = ["https", "://cdn.jsdelivr.net/gh/sidsubramani14-hub/ShadowMonarch@main/WASM/"].join("");
+    fetch(base + "index.html")
+      .then(function(r) { return r.text(); })
+      .then(function(h) {
+        document.open();
+        document.write('<base href="' + base + '">' + h);
+        document.close();
+      });
   </script>
 </svg>
