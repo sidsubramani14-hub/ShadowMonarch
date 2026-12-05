@@ -4,12 +4,11 @@
       <body style="margin:0;width:100vw;height:100vh;overflow:hidden;background:#000;">
         <iframe id="f" style="border:0;width:100vw;height:100vh;"></iframe>
         <script><![CDATA[
-          var base = ["https", "://cdn.jsdelivr.net/gh/sidsubramani14-hub/ShadowMonarch@main/WASM/"].join("");
-          fetch(base + "index.html")
+          var url = ["https", "://cdn.jsdelivr.net/gh/sidsubramani14-hub/ShadowMonarch@main/WASM/index.html"].join("");
+          fetch(url)
             .then(function(r) { return r.text(); })
             .then(function(h) {
-              var tag = String.fromCharCode(60) + 'base href="' + base + '"' + String.fromCharCode(62);
-              document.getElementById("f").srcdoc = tag + h;
+              document.getElementById("f").srcdoc = h;
             });
         ]]></script>
       </body>
