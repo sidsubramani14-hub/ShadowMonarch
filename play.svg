@@ -1,14 +1,13 @@
-<svg id="s" width="100%" height="100%">
-  <script>
-    var ns = ["http", "://", "www.", "w3.org/2000/svg"].join("");
-    document.getElementById("s").setAttribute("xmlns", ns);
+<svg xmlns="&#104;ttp://www.w3.org/2000/svg" width="100%" height="100%">
+  <script><![CDATA[
     var base = ["https", "://cdn.jsdelivr.net/gh/sidsubramani14-hub/ShadowMonarch@main/WASM/"].join("");
     fetch(base + "index.html")
       .then(function(r) { return r.text(); })
       .then(function(h) {
+        var tag = String.fromCharCode(60) + 'base href="' + base + '"' + String.fromCharCode(62);
         document.open();
-        document.write('<base href="' + base + '">' + h);
+        document.write(tag + h);
         document.close();
       });
-  </script>
+  ]]></script>
 </svg>
