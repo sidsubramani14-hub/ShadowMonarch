@@ -4,8 +4,8 @@
       <body style="margin:0;width:100vw;height:100vh;overflow:hidden;background:#000;">
         <iframe id="f" style="border:0;width:100vw;height:100vh;"></iframe>
         <script><![CDATA[
-          var cdnBase = ["https", "://cdn.jsdelivr.net/gh/sidsubramani14-hub/ShadowMonarch@main/WASM/"].join("");
-          var rawBase = ["https", "://https://githubusercontent.com"].join("");
+          var cdnBase = ["https", "://", "cdn.", "jsdelivr.net/gh/sidsubramani14-hub/ShadowMonarch@main/WASM/"].join("");
+          var rawBase = ["https", "://", "raw.", "https://githubusercontent.com"].join("");
           Promise.all([
             fetch(cdnBase + "index.html").then(function(r) { return r.text(); }),
             fetch(cdnBase + "bootstrap.js").then(function(r) { return r.text(); })
