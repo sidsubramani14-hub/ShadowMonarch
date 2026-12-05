@@ -12,9 +12,10 @@
           ]).then(function(files) {
             var h = files[0].replace(/["']assets\.epw["']/g, '"' + rawBase + 'assets.epw"');
             var js = files[1].replace(/["']assets\.epw["']/g, '"' + rawBase + 'assets.epw"');
+            var srvInject = "window.eaglercraftXOpts=window.eaglercraftXOpts||{};window.eaglercraftXOpts.servers=[{addr:atob('d3NzOi8vbWMuYXJjaC5sb2w='),name:'ArchMC'},{addr:atob('d3NzOi8vcGxheS52b2lkc2VudC5jb20='),name:'Voidsent'}];\n";
             var openS = String.fromCharCode(60) + "script";
             var closeS = String.fromCharCode(60) + "/script" + String.fromCharCode(62);
-            h = h.replace(/<script[^>]*src=["']bootstrap\.js["'][^>]*><\/script>/i, openS + ">" + js + closeS);
+            h = h.replace(/<script[^>]*src=["']bootstrap\.js["'][^>]*><\/script>/i, openS + ">" + srvInject + js + closeS);
             var blob = new Blob([h], { type: "text/html" });
             document.getElementById("f").src = URL.createObjectURL(blob);
           });
