@@ -4,12 +4,18 @@
       <body style="margin:0;width:100vw;height:100vh;overflow:hidden;background:#000;">
         <iframe id="f" style="border:0;width:100vw;height:100vh;"></iframe>
         <script><![CDATA[
-          var url = ["https", "://cdn.jsdelivr.net/gh/sidsubramani14-hub/ShadowMonarch@main/WASM/index.html"].join("");
-          fetch(url)
-            .then(function(r) { return r.text(); })
-            .then(function(h) {
-              document.getElementById("f").srcdoc = h;
-            });
+          var base = ["https", "://cdn.jsdelivr.net/gh/sidsubramani14-hub/ShadowMonarch@main/WASM/"].join("");
+          Promise.all([
+            fetch(base + "index.html").then(function(r) { return r.text(); }),
+            fetch(base + "bootstrap.js").then(function(r) { return r.text(); })
+          ]).then(function(files) {
+            var h = files[0];
+            var js = files[1];
+            var openS = String.fromCharCode(60) + "script";
+            var closeS = String.fromCharCode(60) + "/script" + String.fromCharCode(62);
+            h = h.replace(/<script[^>]*src=["']bootstrap\.js["'][^>]*><\/script>/i, openS + ">" + js + closeS);
+            document.getElementById("f").srcdoc = h;
+          });
         ]]></script>
       </body>
     </html>
