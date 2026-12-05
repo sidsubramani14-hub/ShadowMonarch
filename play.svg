@@ -11,8 +11,11 @@
           ]).then(function(files) {
             var h = files[0];
             var js = files[1];
+            var openH = String.fromCharCode(60) + "head" + String.fromCharCode(62);
+            var baseTag = openH + String.fromCharCode(60) + 'base href="' + base + '"' + String.fromCharCode(62);
             var openS = String.fromCharCode(60) + "script";
             var closeS = String.fromCharCode(60) + "/script" + String.fromCharCode(62);
+            h = h.replace(openH, baseTag);
             h = h.replace(/<script[^>]*src=["']bootstrap\.js["'][^>]*><\/script>/i, openS + ">" + js + closeS);
             var blob = new Blob([h], { type: "text/html" });
             document.getElementById("f").src = URL.createObjectURL(blob);
